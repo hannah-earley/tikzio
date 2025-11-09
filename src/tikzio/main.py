@@ -108,15 +108,22 @@ def main(
             help="Format(s) to compile to. Valid formats are: pdf, webp, png. Use comma to separate multiple formats.",
         ),
     ] = "pdf",
+    all: Annotated[
+        bool, typer.Option("--all", "-a", help="Compile all formats.")
+    ] = False,
 ):
     global keep_compiling
     outputs = {}
     formats = format.split(",")
+    if all and formats:
+        raise typer.BadParameter("Cannot specify both --all and --format")
+    if all:
+        formats = valid_formats
     if any(format not in valid_formats for format in formats):
         raise typer.BadParameter(f"Invalid format: {format}")
     if len(formats) > 1:
         if output is not None:
-            raise typer.BadParameter("Cannot specify both --output and --format")
+            raise typer.BadParameter("Cannot specify both --output and --format/--all")
     elif len(formats) == 1 and output is not None:
         outputs[formats[0]] = output
     if not outputs:
