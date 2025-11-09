@@ -36,6 +36,7 @@ class Preamble:
 
     def compile(self, force: bool = False):
         if self.cache_file.exists() and not force:
+            self.cache_file.touch()
             return
 
         with tempfile.TemporaryDirectory() as tmpdir_:
@@ -61,6 +62,7 @@ class Document:
 
     def compile(self, force: bool = False) -> Path:
         if self.cache_file.exists() and not force:
+            self.cache_file.touch()
             return self.cache_file
 
         with tempfile.TemporaryDirectory() as tmpdir_:
@@ -74,6 +76,7 @@ class Document:
 
     def compile_png(self, force: bool = False) -> Path:
         if self.cache_file_png.exists() and not force:
+            self.cache_file_png.touch()
             return self.cache_file_png
         self.compile(force=force)
 
@@ -92,6 +95,7 @@ class Document:
 
     def compile_webp(self, force: bool = False) -> Path:
         if self.cache_file_webp.exists() and not force:
+            self.cache_file_webp.touch()
             return self.cache_file_webp
         self.compile_png(force=force)
 
