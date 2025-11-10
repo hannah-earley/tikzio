@@ -47,9 +47,11 @@ class Preamble:
 
 
 class Document:
-    def __init__(self, content: str, preamble: Preamble | str | None = None):
+    def __init__(self, content: str, preamble: Preamble | str | Path | None = None):
         if preamble is None:
             preamble = Preamble()
+        elif isinstance(preamble, Path):
+            preamble = Preamble(preamble.read_text())
         elif isinstance(preamble, str):
             preamble = Preamble(preamble)
         self.preamble = preamble
@@ -65,6 +67,7 @@ class Document:
             self.cache_file.touch()
             return self.cache_file
 
+        self.preamble.compile(force=force)
         with tempfile.TemporaryDirectory() as tmpdir_:
             tmpdir = Path(tmpdir_)
             (tmpdir / "document.tex").write_text(documentify(self.content))
